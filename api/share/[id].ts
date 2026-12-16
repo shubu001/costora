@@ -58,6 +58,7 @@ export default async function handler(
     )
 
     const reportUrl = `https://costora-ai.vercel.app/report/${id}`
+    const imageUrl = `https://costora-ai.vercel.app/api/og/${id}`
 
     res.setHeader('Content-Type', 'text/html; charset=utf-8')
     res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=300')
@@ -78,10 +79,14 @@ export default async function handler(
   <meta property="og:title" content="${title}" />
   <meta property="og:description" content="${description}" />
   <meta property="og:url" content="${reportUrl}" />
+<meta property="og:image" content="${imageUrl}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
 
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="${title}" />
-  <meta name="twitter:description" content="${description}" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="${title}" />
+<meta name="twitter:description" content="${description}" />
+<meta name="twitter:image" content="${imageUrl}" />
 
   <meta http-equiv="refresh" content="0;url=${reportUrl}" />
 </head>
