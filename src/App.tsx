@@ -3,6 +3,7 @@ import './App.css'
 
 import CostComparisonChart from './components/CostComparisonChart'
 import WorkloadIntake from './components/WorkloadIntake'
+import LeadCapture from './components/LeadCapture'
 
 import { modelPricing } from './data/modelPricing'
 
@@ -100,10 +101,11 @@ function App() {
         <nav>
           <a href="#features">Features</a>
           <a href="#analyzer">Analyzer</a>
+          <a href="#contact">Contact</a>
         </nav>
 
         <a href="#analyzer">
-          <button className="nav-button">Get Started ↗</button>
+          <button className="nav-button">Get Started ↗️</button>
         </a>
       </header>
 
@@ -129,7 +131,7 @@ function App() {
           <div className="hero-actions">
             <a href="#analyzer">
               <button className="primary-button">
-                Analyze Your Workload ↗
+                Analyze Your Workload ↗️
               </button>
             </a>
 
@@ -161,7 +163,7 @@ function App() {
             </article>
 
             <article className="feature-card">
-              <div className="feature-icon">↗</div>
+              <div className="feature-icon">↗️</div>
               <h3>Smart Optimization</h3>
               <p>
                 Discover opportunities to reduce your AI expenses.
@@ -186,17 +188,20 @@ function App() {
               Enter your monthly usage details to calculate your costs.
             </p>
           </div>
-<WorkloadIntake
-  onApply={(workload) => {
-    setProvider(workload.provider)
-    setModel(workload.model)
-    setRequests(String(workload.monthlyRequests))
-    setInputTokens(String(workload.inputTokensPerRequest))
-    setOutputTokens(String(workload.outputTokensPerRequest))
-    setAnalysis(null)
-    setError('')
-  }}
-/>
+
+          <WorkloadIntake
+            onApply={(workload) => {
+              setProvider(workload.provider)
+              setModel(workload.model)
+              setRequests(String(workload.monthlyRequests))
+              setInputTokens(String(workload.inputTokensPerRequest))
+              setOutputTokens(String(workload.outputTokensPerRequest))
+              setAnalysis(null)
+              setOptimization(null)
+              setError('')
+            }}
+          />
+
           <form className="analyzer-form" onSubmit={handleAnalyze}>
             <div className="form-group">
               <label htmlFor="provider">AI Provider</label>
@@ -245,9 +250,7 @@ function App() {
             )}
 
             <div className="form-group">
-              <label htmlFor="requests">
-                Monthly API Requests
-              </label>
+              <label htmlFor="requests">Monthly API Requests</label>
 
               <input
                 id="requests"
@@ -297,7 +300,7 @@ function App() {
               type="submit"
               disabled={availableModels.length === 0}
             >
-              Calculate My AI Costs ↗
+              Calculate My AI Costs ↗️
             </button>
           </form>
 
@@ -326,30 +329,22 @@ function App() {
               <div className="result-grid">
                 <div>
                   <span>Monthly Input Cost</span>
-                  <strong>
-                    {formatUSD(analysis.current.inputCost)}
-                  </strong>
+                  <strong>{formatUSD(analysis.current.inputCost)}</strong>
                 </div>
 
                 <div>
                   <span>Monthly Output Cost</span>
-                  <strong>
-                    {formatUSD(analysis.current.outputCost)}
-                  </strong>
+                  <strong>{formatUSD(analysis.current.outputCost)}</strong>
                 </div>
 
                 <div>
                   <span>Total Monthly Cost</span>
-                  <strong>
-                    {formatUSD(analysis.current.monthlyCost)}
-                  </strong>
+                  <strong>{formatUSD(analysis.current.monthlyCost)}</strong>
                 </div>
 
                 <div>
                   <span>Projected Annual Cost</span>
-                  <strong>
-                    {formatUSD(analysis.current.annualCost)}
-                  </strong>
+                  <strong>{formatUSD(analysis.current.annualCost)}</strong>
                 </div>
               </div>
 
@@ -389,7 +384,6 @@ function App() {
                         <strong>
                           {formatUSD(item.monthlyCost)} / month
                         </strong>
-
                         <span>
                           Save {formatUSD(item.monthlySavings)} (
                           {item.savingsPercentage.toFixed(1)}%)
@@ -495,6 +489,8 @@ function App() {
             </div>
           )}
         </section>
+
+        <LeadCapture />
       </main>
 
       <footer>
@@ -504,7 +500,7 @@ function App() {
 
         <p>Smarter AI. Lower Costs. Better Decisions.</p>
 
-        <p>© 2026 Costora. All rights reserved.</p>
+        <p>©️ 2026 Costora. All rights reserved.</p>
       </footer>
     </div>
   )
