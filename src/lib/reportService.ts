@@ -26,7 +26,7 @@ export async function createShareableReport(
     throw new Error("Unable to create share link. Please try again.");
   }
 
-  return `${window.location.origin}/report/${data.id}`;
+  return `${window.location.origin}/api/share/${data.id}`;
 }
 
 export async function getSharedReport(id: string) {
