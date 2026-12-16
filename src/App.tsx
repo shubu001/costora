@@ -1,6 +1,10 @@
 import { useState, type FormEvent } from 'react'
 import './App.css'
 
+import PublicReport from './components/PublicReport'
+
+import { createShareableReport } from './lib/reportService'
+
 import CostComparisonChart from './components/CostComparisonChart'
 import WorkloadIntake from './components/WorkloadIntake'
 import LeadCapture from './components/LeadCapture'
@@ -29,6 +33,7 @@ const providers = [
 ]
 
 function App() {
+  
   const [provider, setProvider] = useState('OpenAI')
   const [model, setModel] = useState('GPT-6.3 Astra')
 
@@ -43,6 +48,10 @@ function App() {
     useState<OptimizationResult | null>(null)
 
   const [error, setError] = useState('')
+
+const [shareUrl, setShareUrl] = useState('')
+const [shareLoading, setShareLoading] = useState(false)
+const [shareError, setShareError] = useState('')
 
   const availableModels = modelPricing.filter(
     (item) => item.provider === provider,
@@ -90,7 +99,49 @@ function App() {
       )
     }
   }
+async function handleShareReport() {
+    if (!analysis || !optimization) return
 
+    setShareLoading(true)
+    setShareError('')
+    setShareUrl('')
+
+    try {
+      const url = await createShareableReport({
+        provider,
+        model,
+        monthlyRequests: Number(requests),
+        monthlyCost: analysis.current.monthlyCost,
+        annualCost: analysis.current.annualCost,
+        optimizedMonthlyCost: optimization.optimizedMonthlyCost,
+        monthlySavings: optimization.monthlySavings,
+        annualSavings: optimization.annualSavings,
+        savingsPercentage: optimization.savingsPercentage,
+      })
+
+      setShareUrl(url)
+      await navigator.clipboard.writeText(url)
+    } catch (err) {
+      setShareError(
+        err instanceof Error
+          ? err.message
+          : 'Could not create share link. Please try again.',
+      )
+    } finally {
+      setShareLoading(false)
+    }
+  }
+  const reportMatch = window.location.pathname.match(
+  /^\/report\/([^/]+)$/,
+)
+
+if (reportMatch) {
+  return (
+    <PublicReport
+      reportId={decodeURIComponent(reportMatch[1])}
+    />
+  )
+}
   return (
     <div className="app">
       <header className="navbar">
@@ -437,7 +488,29 @@ function App() {
                       {optimization.savingsPercentage.toFixed(1)}%
                     </strong>
                   </div>
+<div className="share-report-section">
+  <button
+    type="button"
+    className="primary-button"
+    onClick={handleShareReport}
+    disabled={shareLoading}
+  >
+    {shareLoading ? 'Creating Link...' : '🔗 Share Report'}
+  </button>
 
+  {shareUrl && (
+    <p className="share-success">
+      ✓ Share link copied! 
+      <a href={shareUrl} target="_blank" rel="noreferrer">
+        Open Report
+      </a>
+    </p>
+  )}
+
+  {shareError && (
+    <p className="share-error">{shareError}</p>
+  )}
+</div>
                   <h3>Optimization breakdown</h3>
 
                   <div className="alternatives">
