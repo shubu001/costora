@@ -3,6 +3,10 @@
     {
       "source": "/report/:id",
       "destination": "/"
+    },
+    {
+      "source": "/app",
+      "destination": "/"
     }
   ]
 }
