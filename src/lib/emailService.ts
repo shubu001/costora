@@ -5,6 +5,7 @@ export interface LeadEmailData {
   monthlyRequests?: number;
   provider?: string;
   message?: string;
+  website?: string;
 }
 
 export async function sendLeadEmail(lead: LeadEmailData) {

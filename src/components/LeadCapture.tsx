@@ -13,6 +13,9 @@ export default function LeadCapture() {
     message: "",
   });
 
+  // Hidden honeypot field for basic bot detection.
+  const [website, setWebsite] = useState("");
+
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState("");
   const [error, setError] = useState("");
@@ -27,6 +30,12 @@ export default function LeadCapture() {
     e.preventDefault();
     setSuccess("");
     setError("");
+
+    // Silently reject submissions that fill the hidden field.
+    if (website.trim()) {
+      setSuccess("Your enquiry has been submitted successfully!");
+      return;
+    }
 
     if (form.name.trim().length < 2) {
       setError("Please enter a valid name.");
@@ -52,23 +61,21 @@ export default function LeadCapture() {
     const lead = {
       name: form.name.trim(),
       email: form.email.trim(),
-      company: form.company,
+      company: form.company.trim(),
       monthlyRequests: form.monthlyRequests
         ? Number(form.monthlyRequests)
         : undefined,
       provider: form.provider,
-      message: form.message,
+      message: form.message.trim(),
     };
 
     try {
-      // First save the lead in Supabase.
       await submitLead(lead);
 
-      // Then send the email notification through the backend.
       let emailSent = true;
 
       try {
-        await sendLeadEmail(lead);
+        await sendLeadEmail({ ...lead, website });
       } catch (emailError) {
         emailSent = false;
         console.error("Lead saved, but email notification failed:", emailError);
@@ -88,6 +95,7 @@ export default function LeadCapture() {
         provider: "",
         message: "",
       });
+      setWebsite("");
     } catch (err) {
       setError(
         err instanceof Error
@@ -112,6 +120,29 @@ export default function LeadCapture() {
         </div>
 
         <form className="lead-form" onSubmit={handleSubmit}>
+          {/* Honeypot: hidden from normal visitors, detectable by bots. */}
+          <div
+            aria-hidden="true"
+            style={{
+              position: "absolute",
+              left: "-10000px",
+              width: "1px",
+              height: "1px",
+              overflow: "hidden",
+            }}
+          >
+            <label htmlFor="website">Leave this field empty</label>
+            <input
+              id="website"
+              name="website"
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              value={website}
+              onChange={(e) => setWebsite(e.target.value)}
+            />
+          </div>
+
           <div className="lead-grid">
             <label>
               Full Name *
