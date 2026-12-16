@@ -1,61 +1,43 @@
-# Costora — Testing Plan
+TESTS.md
 
-## 1. Testing Objective
+Automated Testing
 
-This document describes the testing strategy for Costora.
+Costora uses Vitest for automated unit testing.
 
-The goal is to verify that workload inputs, cost calculations, optimization recommendations, database operations, and report sharing work correctly.
+Test Execution
 
-## 2. Unit Tests
+Run the following command:
 
-The following test cases will be implemented for the cost calculation engine.
+npm test -- --run
 
-| Test ID | Test Case | Expected Result |
-|---|---|---|
-| TC01 | Calculate input token cost | Correct input cost |
-| TC02 | Calculate output token cost | Correct output cost |
-| TC03 | Calculate total monthly cost | Correct combined cost |
-| TC04 | Compare two different models | Correct cost comparison |
-| TC05 | Calculate model downgrade savings | Correct savings estimate |
-| TC06 | Calculate caching savings | No double counting |
-| TC07 | Calculate batch processing savings | Correct optimized cost |
-| TC08 | Apply committed-capacity discount | Correct discount |
-| TC09 | Handle zero token usage | Zero cost |
-| TC10 | Reject negative token values | Validation error |
+Implemented Test Cases
 
-## 3. Input Validation Tests
+The cost calculator test suite currently covers:
 
-- Provider selection must be valid.
-- Model selection must be valid.
-- Token values must not be negative.
-- API request count must be valid.
-- Missing required fields must be rejected.
-- Invalid AI-extracted data must not be applied automatically.
+1. Calculates total monthly input and output tokens.
+2. Calculates monthly and annual model costs.
+3. Rejects a missing provider.
+4. Rejects zero monthly requests.
+5. Rejects negative token values.
+6. Rejects fractional usage values.
+7. Returns cheaper alternatives from the same provider.
+8. Formats USD values correctly.
 
-## 4. Integration Tests
+Results
 
-- Verify frontend and Supabase connectivity.
-- Verify secure lead submission.
-- Verify server-side AI workload extraction.
-- Verify public report generation.
-- Verify that private information is not exposed in public reports.
+* Total automated tests: 8
+* Passing tests: 8
+* Failed tests: 0
+* Production build: Successful
+* GitHub Actions CI: Passing
 
-## 5. Security Tests
+Testing Scope
 
-- Confirm secret API keys are not exposed in frontend code.
-- Confirm environment files are excluded from Git.
-- Verify database access policies.
-- Validate incoming form submissions.
-- Check public report data for private information.
+The current automated tests focus on core cost-calculation logic and input validation. Manual testing is also used for workload extraction, optimization results, lead submission, and public report sharing.
 
-## 6. Performance Tests
+Future Improvements
 
-- Check application loading performance.
-- Check responsive layout on mobile and desktop.
-- Check Lighthouse performance, accessibility, best practices, and SEO.
-
-## 7. Testing Status
-
-Status: Planned
-
-Tests will be implemented and executed during development. Results will be updated here after verification.
+* Add tests for the optimization engine.
+* Add API endpoint validation tests.
+* Add lead submission and report-sharing tests.
+* Add end-to-end browser testing.
