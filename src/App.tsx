@@ -1,14 +1,13 @@
-import { useState, type FormEvent } from 'react'
+import { useState, useEffect, lazy, Suspense, type FormEvent } from 'react'
 import './App.css'
 
 import PublicReport from './components/PublicReport'
-
-import { createShareableReport } from './lib/reportService'
-
-import CostComparisonChart from './components/CostComparisonChart'
+import LandingPage from './components/LandingPage'
+import LoadingScreen from './components/LoadingScreen'
 import WorkloadIntake from './components/WorkloadIntake'
 import LeadCapture from './components/LeadCapture'
 
+import { createShareableReport } from './lib/reportService'
 import { modelPricing } from './data/modelPricing'
 
 import {
@@ -23,6 +22,10 @@ import {
   type OptimizationResult,
 } from './optimization/optimizationEngine'
 
+const CostComparisonChart = lazy(
+  () => import('./components/CostComparisonChart')
+)
+
 const providers = [
   'OpenAI',
   'Anthropic',
@@ -33,7 +36,16 @@ const providers = [
 ]
 
 function App() {
-  
+
+  const [isLoading, setIsLoading] = useState(true)
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setIsLoading(false)
+    }, 2500)
+
+    return () => window.clearTimeout(timer)
+  }, [])
   const [provider, setProvider] = useState('OpenAI')
   const [model, setModel] = useState('GPT-6.3 Astra')
 
@@ -49,19 +61,55 @@ function App() {
 
   const [error, setError] = useState('')
 
-const [shareUrl, setShareUrl] = useState('')
-const [shareLoading, setShareLoading] = useState(false)
-const [shareError, setShareError] = useState('')
+  const [shareUrl, setShareUrl] = useState('')
+  const [shareLoading, setShareLoading] = useState(false)
+  const [shareError, setShareError] = useState('')
+
+  const reportMatch = window.location.pathname.match(
+    /^\/report\/([^/]+)$/
+  )
+ 
+
+if (isLoading) {
+  return <LoadingScreen />
+}
+
+  if (reportMatch) {
+   if (isLoading) {
+  return (
+    <div style={{
+      position: 'fixed',
+      inset: 0,
+      zIndex: 999999,
+      background: '#080a12',
+      color: 'white',
+      display: 'grid',
+      placeItems: 'center',
+      fontSize: '28px'
+    }}>
+    </div>
+  )
+}
+    return (
+      <PublicReport
+        reportId={decodeURIComponent(reportMatch[1])}
+      />
+    )
+  }
+
+  if (window.location.pathname !== '/app') {
+    return <LandingPage />
+  }
 
   const availableModels = modelPricing.filter(
-    (item) => item.provider === provider,
+    (item) => item.provider === provider
   )
 
   function handleProviderChange(value: string) {
     setProvider(value)
 
     const firstModel = modelPricing.find(
-      (item) => item.provider === value,
+      (item) => item.provider === value
     )
 
     setModel(firstModel?.model ?? '')
@@ -95,11 +143,12 @@ const [shareError, setShareError] = useState('')
       setError(
         err instanceof Error
           ? err.message
-          : 'Something went wrong. Please try again.',
+          : 'Something went wrong. Please try again.'
       )
     }
   }
-async function handleShareReport() {
+
+  async function handleShareReport() {
     if (!analysis || !optimization) return
 
     setShareLoading(true)
@@ -125,118 +174,43 @@ async function handleShareReport() {
       setShareError(
         err instanceof Error
           ? err.message
-          : 'Could not create share link. Please try again.',
+          : 'Could not create share link. Please try again.'
       )
     } finally {
       setShareLoading(false)
     }
   }
-  const reportMatch = window.location.pathname.match(
-  /^\/report\/([^/]+)$/,
-)
 
-if (reportMatch) {
-  return (
-    <PublicReport
-      reportId={decodeURIComponent(reportMatch[1])}
-    />
-  )
-}
   return (
     <div className="app">
       <header className="navbar">
-        <a href="#" className="logo">
-          Costora<span>.</span>
-        </a>
+        <a href="/" className="logo">
+  <img
+    src="/costora-logo.png"
+    alt="Costora"
+    className="dashboard-logo"
+  />
+</a>
 
         <nav>
-          <a href="#features">Features</a>
+          <a href="/">Home</a>
           <a href="#analyzer">Analyzer</a>
           <a href="#contact">Contact</a>
         </nav>
 
-        <a href="#analyzer">
-          <button className="nav-button">Get Started ↗️</button>
+        <a href="#analyzer" className="nav-button">
+          Start Analysis ↗
         </a>
       </header>
 
       <main>
-        <section className="hero">
-          <div className="hero-tag">
-            ✦ AI COST INTELLIGENCE PLATFORM
-          </div>
-
-          <h1>
-            Smarter AI.
-            <br />
-            <span>Lower Costs.</span>
-            <br />
-            Better Decisions.
-          </h1>
-
-          <p>
-            Optimize your LLM spending with intelligent cost analysis.
-            Compare models, discover savings and make smarter AI decisions.
-          </p>
-
-          <div className="hero-actions">
-            <a href="#analyzer">
-              <button className="primary-button">
-                Analyze Your Workload ↗️
-              </button>
-            </a>
-
-            <a href="#features">
-              <button className="secondary-button">
-                Explore Features
-              </button>
-            </a>
-          </div>
-
-          <div className="trust-line">
-            ✦ Free to use &nbsp; ✦ No credit card required
-          </div>
-        </section>
-
-        <section className="features" id="features">
-          <div className="section-heading">
-            <span>WHAT COSTORA DOES</span>
-            <h2>Take control of your AI costs.</h2>
-          </div>
-
-          <div className="feature-grid">
-            <article className="feature-card">
-              <div className="feature-icon">⌁</div>
-              <h3>Cost Analysis</h3>
-              <p>
-                Understand your current LLM spending and usage.
-              </p>
-            </article>
-
-            <article className="feature-card">
-              <div className="feature-icon">↗️</div>
-              <h3>Smart Optimization</h3>
-              <p>
-                Discover opportunities to reduce your AI expenses.
-              </p>
-            </article>
-
-            <article className="feature-card">
-              <div className="feature-icon">◈</div>
-              <h3>Model Comparison</h3>
-              <p>
-                Compare AI models and find the right option for your workload.
-              </p>
-            </article>
-          </div>
-        </section>
-
         <section className="analyzer" id="analyzer">
           <div className="section-heading">
-            <span>START OPTIMIZING</span>
+            <span>COSTORA INTELLIGENCE</span>
             <h2>Analyze your AI workload.</h2>
             <p>
-              Enter your monthly usage details to calculate your costs.
+              Understand your LLM expenses, compare models
+              and discover optimization opportunities.
             </p>
           </div>
 
@@ -351,7 +325,7 @@ if (reportMatch) {
               type="submit"
               disabled={availableModels.length === 0}
             >
-              Calculate My AI Costs ↗️
+              Calculate My AI Costs ↗
             </button>
           </form>
 
@@ -399,7 +373,9 @@ if (reportMatch) {
                 </div>
               </div>
 
-              <CostComparisonChart analysis={analysis} />
+              <Suspense fallback={<p>Loading cost comparison chart...</p>}>
+                <CostComparisonChart analysis={analysis} />
+              </Suspense>
 
               <p>
                 Monthly input tokens:{' '}
@@ -488,29 +464,35 @@ if (reportMatch) {
                       {optimization.savingsPercentage.toFixed(1)}%
                     </strong>
                   </div>
-<div className="share-report-section">
-  <button
-    type="button"
-    className="primary-button"
-    onClick={handleShareReport}
-    disabled={shareLoading}
-  >
-    {shareLoading ? 'Creating Link...' : '🔗 Share Report'}
-  </button>
 
-  {shareUrl && (
-    <p className="share-success">
-      ✓ Share link copied! 
-      <a href={shareUrl} target="_blank" rel="noreferrer">
-        Open Report
-      </a>
-    </p>
-  )}
+                  <div className="share-report-section">
+                    <button
+                      type="button"
+                      className="primary-button"
+                      onClick={handleShareReport}
+                      disabled={shareLoading}
+                    >
+                      {shareLoading ? 'Creating Link...' : '🔗 Share Report'}
+                    </button>
 
-  {shareError && (
-    <p className="share-error">{shareError}</p>
-  )}
-</div>
+                    {shareUrl && (
+                      <p className="share-success">
+                        ✓ Share link copied!
+                       <a
+  href={shareUrl.replace('/api/share/', '/report/')}
+  target="_blank"
+  rel="noreferrer"
+>
+  Open Report
+</a>
+                      </p>
+                    )}
+
+                    {shareError && (
+                      <p className="share-error">{shareError}</p>
+                    )}
+                  </div>
+
                   <h3>Optimization breakdown</h3>
 
                   <div className="alternatives">
@@ -563,17 +545,22 @@ if (reportMatch) {
           )}
         </section>
 
-        <LeadCapture />
+        <div id="contact">
+          <LeadCapture />
+        </div>
       </main>
 
       <footer>
-        <div className="logo">
-          Costora<span>.</span>
-        </div>
+       <a href="/" className="logo">
+  <img
+    src="/costora-logo.png"
+    alt="Costora"
+    className="dashboard-logo"
+  />
+</a>
 
         <p>Smarter AI. Lower Costs. Better Decisions.</p>
-
-        <p>©️ 2026 Costora. All rights reserved.</p>
+        <p>© 2026 Costora. All rights reserved.</p>
       </footer>
     </div>
   )

@@ -66,3 +66,26 @@ Actual targets will be set after observing real user activity.
 Current Status
 
 Metrics framework drafted. Analytics instrumentation and baseline measurement are pending.
+
+Lighthouse Audit
+
+Website: https://costora-ai.vercel.app/
+
+Audit Type: Desktop
+
+Category	Score
+Performance	97
+Accessibility	100
+Best Practices	100
+SEO	100
+
+Average Lighthouse Score: 99.25/100
+
+Observations
+
+* Strong overall website performance.
+* Excellent accessibility score.
+* Excellent browser best-practices score.
+* Excellent SEO.
+
+Note: These are recorded desktop audit results. Scores may vary between audit runs and devices.
