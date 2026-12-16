@@ -9,31 +9,12 @@ interface WorkloadIntakeProps {
   onApply: (workload: WorkloadInput) => void
 }
 
-function parseNumber(value: string): number {
-  const cleaned = value.replace(/,/g, '').trim().toLowerCase()
-  const multiplier = cleaned.endsWith('k')
-    ? 1000
-    : cleaned.endsWith('m')
-      ? 1000000
-      : 1
-
-  return Number.parseFloat(cleaned) * multiplier
-}
-
-function extractValue(
-  text: string,
-  patterns: RegExp[],
-): number | null {
-  for (const pattern of patterns) {
-    const match = text.match(pattern)
-
-    if (match?.[1]) {
-      const value = parseNumber(match[1])
-      if (Number.isFinite(value)) return value
-    }
-  }
-
-  return null
+interface ExtractedWorkload {
+  provider: string
+  model: string
+  monthlyRequests: number | null
+  inputTokens: number | null
+  outputTokens: number | null
 }
 
 export default function WorkloadIntake({
@@ -48,6 +29,7 @@ export default function WorkloadIntake({
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
   const [reviewReady, setReviewReady] = useState(false)
+  const [loading, setLoading] = useState(false)
 
   const providers = Array.from(
     new Set(modelPricing.map((item) => item.provider)),
@@ -57,7 +39,7 @@ export default function WorkloadIntake({
     (item) => item.provider === provider,
   )
 
-  function handleExtract() {
+  async function handleExtract() {
     setError('')
     setMessage('')
     setReviewReady(false)
@@ -67,81 +49,136 @@ export default function WorkloadIntake({
       return
     }
 
-    const text = description.toLowerCase()
-
-    const matchedProvider = providers.find((item) => {
-      const name = item.toLowerCase()
-
-      if (name === 'google gemini') {
-        return text.includes('google') || text.includes('gemini')
-      }
-
-      if (name === 'hosted open-weight') {
-        return (
-          text.includes('hosted open-weight') ||
-          text.includes('open weight')
-        )
-      }
-
-      return text.includes(name)
-    })
-
-    const matchedModel = modelPricing.find((item) =>
-      text.includes(item.model.toLowerCase()),
-    )
-
-    const extractedRequests = extractValue(text, [
-      /([\d,.]+k?)\s*(?:monthly\s*)?(?:api\s*)?(?:requests|calls)/i,
-      /(?:requests|calls)\s*(?:per month|monthly)?\s*[:=]?\s*([\d,.]+k?)/i,
-    ])
-
-    const extractedInput = extractValue(text, [
-      /([\d,.]+k?)\s*input\s*tokens?/i,
-      /input\s*tokens?\s*[:=]?\s*([\d,.]+k?)/i,
-    ])
-
-    const extractedOutput = extractValue(text, [
-      /([\d,.]+k?)\s*output\s*tokens?/i,
-      /output\s*tokens?\s*[:=]?\s*([\d,.]+k?)/i,
-    ])
-
-    if (!matchedProvider && !matchedModel) {
-      setError(
-        'Could not identify the provider or model. Mention a provider such as OpenAI or Anthropic.',
-      )
+    if (description.trim().length < 5 || description.length > 3000) {
+      setError('Description must be between 5 and 3000 characters.')
       return
     }
 
-    const selectedProvider =
-      matchedModel?.provider ?? matchedProvider ?? ''
+    setLoading(true)
 
-    const selectedModel =
-      matchedModel?.model ??
-      modelPricing.find(
-        (item) => item.provider === selectedProvider,
-      )?.model ??
-      ''
+    try {
+      const response = await fetch('/api/parse-workload', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          description: description.trim(),
+        }),
+      })
 
-    setProvider(selectedProvider)
-    setModel(selectedModel)
-    setRequests(extractedRequests?.toString() ?? '')
-    setInputTokens(extractedInput?.toString() ?? '')
-    setOutputTokens(extractedOutput?.toString() ?? '')
+      const result = await response.json()
 
-    setReviewReady(true)
+      if (!response.ok) {
+        throw new Error(
+          result.error || 'AI extraction failed. Please enter details manually.',
+        )
+      }
 
-    const missing: string[] = []
+      const extracted = result as ExtractedWorkload
 
-    if (extractedRequests === null) missing.push('monthly requests')
-    if (extractedInput === null) missing.push('input tokens')
-    if (extractedOutput === null) missing.push('output tokens')
-
-    if (missing.length > 0) {
-      setMessage(
-        `Provider and model detected. Please review and enter: ${missing.join(', ')}.`,
+      const matchedModel = modelPricing.find(
+        (item) =>
+          item.model.toLowerCase() ===
+          String(extracted.model).trim().toLowerCase(),
       )
-    } else {
-      setMessage('Workload details extracted. Review the values below.')
+
+      const matchedProvider = providers.find(
+        (item) =>
+          item.toLowerCase() ===
+          String(extracted.provider).trim().toLowerCase(),
+      )
+
+      const selectedProvider =
+        matchedModel?.provider ?? matchedProvider ?? ''
+
+      if (!selectedProvider) {
+        setError(
+          'AI could not identify a supported provider. Please use manual entry below.',
+        )
+        setProvider(providers[0] ?? '')
+        setModel(
+          modelPricing.find(
+            (item) => item.provider === providers[0],
+          )?.model ?? '',
+        )
+        setRequests('')
+        setInputTokens('')
+        setOutputTokens('')
+        setReviewReady(true)
+        return
+      }
+
+      const selectedModel =
+        matchedModel?.provider === selectedProvider
+          ? matchedModel.model
+          : modelPricing.find(
+              (item) => item.provider === selectedProvider,
+            )?.model ?? ''
+
+      setProvider(selectedProvider)
+      setModel(selectedModel)
+      setRequests(
+        extracted.monthlyRequests?.toString() ?? '',
+      )
+      setInputTokens(
+        extracted.inputTokens?.toString() ?? '',
+      )
+      setOutputTokens(
+        extracted.outputTokens?.toString() ?? '',
+      )
+
+      setReviewReady(true)
+
+      const missing: string[] = []
+
+      if (extracted.monthlyRequests === null) {
+        missing.push('monthly requests')
+      }
+
+      if (extracted.inputTokens === null) {
+        missing.push('input tokens per request')
+      }
+
+      if (extracted.outputTokens === null) {
+        missing.push('output tokens per request')
+      }
+
+      if (!matchedModel) {
+        missing.push('model selection')
+      }
+
+      setMessage(
+        missing.length > 0
+          ? `AI extraction completed. Please review or enter: ${missing.join(', ')}.`
+          : 'Gemini AI extracted your workload. Review the values before applying.',
+      )
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'AI extraction failed. Please enter details manually.',
+      )
+
+      // Keep manual entry available even if the AI service fails.
+      const fallbackProvider = provider || providers[0] || ''
+
+      setProvider(fallbackProvider)
+
+      setModel(
+        model ||
+          modelPricing.find(
+            (item) => item.provider === fallbackProvider,
+          )?.model ||
+          '',
+      )
+
+      setReviewReady(true)
+      setMessage(
+        'You can manually enter or edit all workload details below.',
+      )
+    } finally {
+      setLoading(false)
     }
   }
 
@@ -168,9 +205,16 @@ export default function WorkloadIntake({
     }
 
     if (
-      !Number.isInteger(requestCount) ||
-      !Number.isInteger(inputCount) ||
-      !Number.isInteger(outputCount) ||
+      !availableModels.some((item) => item.model === model)
+    ) {
+      setError('Please select a valid model for the chosen provider.')
+      return
+    }
+
+    if (
+      !Number.isSafeInteger(requestCount) ||
+      !Number.isSafeInteger(inputCount) ||
+      !Number.isSafeInteger(outputCount) ||
       requestCount <= 0 ||
       inputCount < 0 ||
       outputCount < 0
@@ -211,7 +255,7 @@ export default function WorkloadIntake({
           letterSpacing: '2px',
         }}
       >
-        NATURAL LANGUAGE INTAKE
+        AI-POWERED NATURAL LANGUAGE INTAKE
       </span>
 
       <h3 style={{ fontSize: '22px', margin: '10px 0' }}>
@@ -219,8 +263,8 @@ export default function WorkloadIntake({
       </h3>
 
       <p style={{ opacity: 0.7, fontSize: '13px', lineHeight: 1.6 }}>
-        Enter your usage details in plain English. Costora will identify
-        the available information for you to review.
+        Describe your AI usage in plain English. Gemini will extract
+        the workload details for you to review.
       </p>
 
       <textarea
@@ -246,9 +290,10 @@ export default function WorkloadIntake({
         type="button"
         className="primary-button"
         onClick={handleExtract}
-        style={{ marginTop: '14px' }}
+        disabled={loading}
+        style={{ marginTop: '14px', opacity: loading ? 0.6 : 1 }}
       >
-        Extract Workload Details ↗
+        {loading ? 'Gemini is analyzing...' : 'Extract with Gemini AI ↗️'}
       </button>
 
       {error && (
@@ -340,7 +385,7 @@ export default function WorkloadIntake({
             onClick={handleApply}
             style={{ marginTop: '12px' }}
           >
-            Apply to Cost Analyzer ↗
+            Apply to Cost Analyzer ↗️
           </button>
         </div>
       )}
