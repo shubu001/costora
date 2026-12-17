@@ -1,5 +1,3 @@
-BUILD_LOG.md
-
 Costora — Development Build Log
 
 Project: Costora
@@ -20,7 +18,7 @@ Live Deployment: https://costora-ai.vercel.app/
 2. Workload Analysis Engine
 
 * Implemented workload input for provider, model, monthly requests, and token usage.
-* Created model pricing data for six provider categories.
+* Created model pricing data covering six provider categories.
 * Developed deterministic cost calculation logic.
 * Added monthly and annual spending estimates.
 * Implemented input validation and error handling.
@@ -51,7 +49,7 @@ Added optimization assumptions and safeguards against double-counting savings.
 * Enabled Row Level Security.
 * Implemented lead submission.
 * Integrated Resend for email notifications.
-* Added basic honeypot-based spam protection.
+* Added basic honeypot-based spam protection to the email API endpoint.
 
 6. AI-Powered Workload Intake
 
@@ -66,10 +64,10 @@ Added optimization assumptions and safeguards against double-counting savings.
 * Created a Supabase reports table.
 * Implemented report creation and retrieval.
 * Developed public report pages.
-* Added dynamic Open Graph and Twitter metadata.
+* Added dynamic Open Graph and Twitter metadata for report sharing.
 * Implemented PNG social preview generation.
 
-8. Automated Testing
+8. Automated Testing and CI
 
 * Integrated Vitest.
 * Created automated tests for the cost calculator.
@@ -77,7 +75,35 @@ Added optimization assumptions and safeguards against double-counting savings.
 * Verified all eight tests pass.
 * Added GitHub Actions CI workflow to run tests and production builds.
 
-9. Deployment
+9. Landing Page and UI/UX Development
+
+* Developed a dedicated public landing page.
+* Separated the public landing page from the application dashboard.
+* Created a consistent Costora visual identity.
+* Added custom branding, logo integration, and loading screen.
+* Implemented a dark visual theme with a custom background.
+* Improved responsive layouts for desktop and mobile devices.
+* Added website-level Open Graph and Twitter metadata with a social preview image.
+
+10. Performance Optimization
+
+* Conducted Lighthouse performance and quality audits.
+* Identified the large logo image as a significant mobile loading issue.
+* Converted the logo from PNG to WebP and reduced its dimensions.
+* Updated image references and redeployed the application.
+* Improved the mobile Lighthouse performance score from 67 to 92.
+
+Latest Lighthouse Results
+
+Category	Desktop	Mobile
+Performance	97	92
+Accessibility	100	96
+Best Practices	100	100
+SEO	100	100
+
+Lighthouse scores may vary between audit runs and testing conditions.
+
+11. Deployment
 
 * Connected the GitHub repository to Vercel.
 * Configured production environment variables.
@@ -86,7 +112,7 @@ Added optimization assumptions and safeguards against double-counting savings.
 
 Live URL: https://costora-ai.vercel.app/
 
-10. Current Development Status
+12. Current Development Status
 
 Area	Status
 React + TypeScript frontend	Completed
@@ -98,20 +124,23 @@ Gemini natural-language intake	Implemented
 Supabase lead capture	Implemented
 Resend email notifications	Implemented
 Public shareable reports	Implemented
-Dynamic social metadata and PNG endpoint	Implemented; preview validation ongoing
+Dynamic social metadata and PNG endpoint	Implemented
+Website social preview metadata	Deployed
 Automated unit tests	8 passing
 GitHub Actions CI	Passing
 Public Vercel deployment	Live
+Responsive UI improvements	Implemented
+Lighthouse audits	Completed
 
-11. Remaining Improvements
+13. Remaining Improvements
 
 * Expand automated test coverage.
-* Improve API abuse protection and rate limiting.
-* Validate social preview behavior across platforms.
+* Improve API abuse protection and implement rate limiting.
+* Validate social preview behavior across different platforms.
 * Conduct and document three genuine customer interviews.
-* Perform Lighthouse performance and accessibility audits.
-* Continue validating provider pricing and assumptions.
+* Continue validating provider pricing and optimization assumptions.
+* Monitor performance and accessibility after future updates.
 
-⸻
+Development Note
 
-Development Note: This log records implemented functionality and remaining work. Features are not considered complete solely because they have been planned or documented.
+This log records implemented functionality, development milestones, and remaining work. Features are not considered complete solely because they have been planned or documented. Customer interviews and other pending validation activities will only be marked complete after they have actually been conducted.

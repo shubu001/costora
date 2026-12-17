@@ -15,9 +15,9 @@ Overview
 
 As businesses increasingly integrate Large Language Models (LLMs) into their applications, managing AI API costs becomes an important challenge.
 
-Different providers offer different pricing structures, models, and optimization opportunities. Choosing the right model and managing workloads efficiently can significantly affect operational expenses.
+Different providers offer different pricing structures, models, and optimization opportunities. Choosing suitable models and managing workloads efficiently can significantly affect operational expenses.
 
-Costora simplifies this process by providing workload analysis, AI-powered input extraction, model comparisons, and an optimization dashboard that estimates potential cost savings.
+Costora simplifies this process through workload analysis, AI-powered input extraction, model comparisons, and an optimization dashboard that estimates potential cost savings.
 
 Key Features
 
@@ -45,7 +45,7 @@ Mistral	Mistral Models
 DeepSeek	DeepSeek Models
 Hosted Open-Weight	Open-weight models
 
-Model pricing and tier classifications are maintained in the project data and documented in PRICING_SOURCES.md and MODEL_TIERS.md.
+Model pricing and tier classifications are maintained in project data and documented in PRICING_SOURCES.md and MODEL_TIERS.md.
 
 Technology Stack
 
@@ -86,20 +86,27 @@ npm install
 
 4. Configure Environment Variables
 
-Create a .env.local file in the project root and configure the required environment variables.
+Create a .env.local file in the project root and configure the required variables:
 
 VITE_SUPABASE_URL=your_supabase_project_url
 VITE_SUPABASE_ANON_KEY=your_supabase_publishable_key
 GEMINI_API_KEY=your_gemini_api_key
 RESEND_API_KEY=your_resend_api_key
 
-Important: Never commit .env.local or expose private API keys in frontend code. Server-side secrets must remain on the backend.
+Important security notes:
+
+* Never commit .env.local to GitHub.
+* Variables beginning with VITE_ are exposed to the browser. Only use publishable credentials there.
+* GEMINI_API_KEY and RESEND_API_KEY must remain server-side secrets.
+* Configure production environment variables through Vercel.
 
 5. Start the Development Server
 
 npm run dev
 
 Open the local URL displayed in your terminal.
+
+Note: The command above starts the Vite frontend. Vercel serverless API endpoints may require the Vercel development environment (vercel dev) for local backend testing.
 
 6. Run Automated Tests
 
@@ -120,13 +127,18 @@ costora/
 │   └── og/
 │
 ├── public/
+│   ├── costora-logo.webp
+│   ├── costora-bg.jpeg
+│   └── costora-og.png
 │
 ├── src/
 │   ├── components/
 │   │   ├── CostComparisonChart.tsx
 │   │   ├── WorkloadIntake.tsx
 │   │   ├── LeadCapture.tsx
-│   │   └── PublicReport.tsx
+│   │   ├── PublicReport.tsx
+│   │   ├── LandingPage.tsx
+│   │   └── LoadingScreen.tsx
 │   │
 │   ├── data/
 │   │   └── modelPricing.ts
@@ -144,6 +156,7 @@ costora/
 │   │   └── costCalculator.test.ts
 │   │
 │   ├── App.tsx
+│   ├── App.css
 │   └── main.tsx
 │
 ├── .github/
@@ -153,6 +166,7 @@ costora/
 ├── ARCHITECTURE.md
 ├── BUILD_LOG.md
 ├── CUSTOMER_CONVERSATIONS.md
+├── DEVLOG.md
 ├── GTM.md
 ├── LANDING_COPY.md
 ├── METRICS.md
@@ -163,6 +177,8 @@ costora/
 ├── TESTS.md
 ├── UNIT_ECONOMICS.md
 ├── README.md
+├── index.html
+├── package.json
 └── vercel.json
 
 Cost Calculation Methodology
@@ -196,40 +212,49 @@ Costora follows several security practices:
 * Private API credentials are stored in server-side environment variables.
 * User inputs are validated before processing.
 * Lead records are stored through Supabase with Row Level Security enabled.
-* Public reports contain summarized workload information rather than private user details.
+* Public reports expose summarized workload information rather than private contact details.
 * A basic honeypot mechanism is used to discourage automated spam submissions.
+
+Stronger API abuse protection and rate limiting remain areas for improvement.
 
 Testing and Continuous Integration
 
 Costora uses Vitest for automated unit testing.
 
-Current automated test coverage includes:
-
-* Token usage calculations.
-* Monthly and annual cost calculations.
-* Input validation.
-* Invalid usage rejection.
-* Model alternative comparisons.
-* USD formatting.
+* Eight automated unit test cases are implemented.
+* The cost calculator is covered by the current test suite.
+* GitHub Actions runs automated tests and production builds when changes are pushed to the repository.
 
 Current test results: 8 passing tests.
 
-GitHub Actions automatically runs the test suite and production build when changes are pushed to the repository.
+Lighthouse Performance Results
+
+Latest recorded Lighthouse audit scores:
+
+Category	Desktop	Mobile
+Performance	97	92
+Accessibility	100	96
+Best Practices	100	100
+SEO	100	100
+
+The mobile performance score improved from 67 to 92 after optimizing the logo image and converting it from PNG to WebP.
+
+Scores may vary depending on testing conditions and audit runs.
 
 Project Documentation
 
-Additional project documentation:
-
 File	Description
+README.md	Project overview and setup instructions
 ARCHITECTURE.md	Application architecture
-BUILD_LOG.md	Development progress
+BUILD_LOG.md	Development progress and milestones
+DEVLOG.md	Development decisions and progress log
 TESTS.md	Testing strategy and results
 PRICING_SOURCES.md	Model pricing references
 MODEL_TIERS.md	Model classification
 PROMPTS.md	AI prompt documentation
 GTM.md	Go-to-market strategy
 UNIT_ECONOMICS.md	Business economics
-CUSTOMER_CONVERSATIONS.md	Customer interview records
+CUSTOMER_CONVERSATIONS.md	Customer discovery framework and interview status
 LANDING_COPY.md	Product messaging
 METRICS.md	Product success metrics
 RETRO.md	Project retrospective
@@ -244,6 +269,7 @@ Potential areas for further development:
 * Improved API abuse protection and rate limiting.
 * More detailed workload analytics.
 * Enhanced social sharing previews.
+* Historical spending analysis and team-based workspaces.
 
 Author
 
