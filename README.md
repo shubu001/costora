@@ -1,15 +1,18 @@
-Costora
-
-Smarter AI. Lower Costs. Better Decisions.
-
+<p align="center">
+  <img src="./public/costora-logo.webp" alt="Costora logo" width="350" />
+</p>
+<p align="center">
+  <strong>Smarter AI. Lower Costs. Better Decisions.</strong>
+</p>
+<p align="center">
 Costora is an LLM Cost Optimizer that helps developers, startups, and businesses understand their AI API spending, compare model costs, and discover potential savings through intelligent workload analysis.
-
+</p>
 <p align="center">
   <a href="https://costora-ai.vercel.app/">Live Demo</a> •
-  <a href="https://github.com/shubu001/costora">GitHub Repository</a>
+  <a href="https://github.com/shubu001/costora"> GitHub Repository</a>
 </p>
 
-⸻
+⸻⸻⸻⸻⸻⸻⸻⸻⸻⸻⸻⸻⸻⸻⸻⸻⸻⸻⸻⸻⸻⸻⸻⸻⸻⸻⸻⸻⸻
 
 Overview
 
@@ -116,21 +119,19 @@ npm test -- --run
 
 npm run build
 
-Project Structure
+## Project Structure
 
+```text
 costora/
-│
 ├── api/
 │   ├── parse-workload.ts
 │   ├── send-lead-email.ts
 │   ├── share/
 │   └── og/
-│
 ├── public/
 │   ├── costora-logo.webp
 │   ├── costora-bg.jpeg
 │   └── costora-og.png
-│
 ├── src/
 │   ├── components/
 │   │   ├── CostComparisonChart.tsx
@@ -139,30 +140,23 @@ costora/
 │   │   ├── PublicReport.tsx
 │   │   ├── LandingPage.tsx
 │   │   └── LoadingScreen.tsx
-│   │
 │   ├── data/
 │   │   └── modelPricing.ts
-│   │
 │   ├── lib/
 │   │   ├── supabase.ts
 │   │   ├── emailService.ts
 │   │   └── reportService.ts
-│   │
 │   ├── optimization/
 │   │   └── optimizationEngine.ts
-│   │
 │   ├── utils/
 │   │   ├── costCalculator.ts
 │   │   └── costCalculator.test.ts
-│   │
 │   ├── App.tsx
 │   ├── App.css
 │   └── main.tsx
-│
 ├── .github/
 │   └── workflows/
 │       └── ci.yml
-│
 ├── ARCHITECTURE.md
 ├── BUILD_LOG.md
 ├── CUSTOMER_CONVERSATIONS.md
@@ -180,6 +174,7 @@ costora/
 ├── index.html
 ├── package.json
 └── vercel.json
+```
 
 Cost Calculation Methodology
 
