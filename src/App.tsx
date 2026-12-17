@@ -186,7 +186,7 @@ if (isLoading) {
       <header className="navbar">
         <a href="/" className="logo">
   <img
-    src="/costora-logo.png"
+    src="/costora-logo.webp"
     alt="Costora"
     className="dashboard-logo"
   />
@@ -553,7 +553,7 @@ if (isLoading) {
       <footer>
        <a href="/" className="logo">
   <img
-    src="/costora-logo.png"
+    src="/costora-logo.webp"
     alt="Costora"
     className="dashboard-logo"
   />

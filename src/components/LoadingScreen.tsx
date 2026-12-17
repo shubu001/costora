@@ -13,7 +13,7 @@ function LoadingScreen() {
           <div className="loader-logo-glow" />
 
           <img
-            src="/costora-logo.png"
+            src="/costora-logo.webp"
             alt="Costora"
             className="loader-logo"
           />

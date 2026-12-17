@@ -6,7 +6,7 @@ function LandingPage() {
       <header className="landing-navbar">
        <a href="/" className="landing-brand">
   <img
-    src="/costora-logo.png"
+    src="/costora-logo.webp"
     alt="Costora"
     className="landing-brand-logo"
   />
