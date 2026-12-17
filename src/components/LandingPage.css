@@ -653,3 +653,16 @@
     height: 42px;
   }
 }
+.landing-footer-logo {
+  width: 145px;
+  height: 44px;
+  object-fit: contain;
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .landing-footer-logo {
+    width: 125px;
+    height: 40px;
+  }
+}

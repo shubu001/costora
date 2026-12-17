@@ -183,7 +183,7 @@ export const modelPricing: ModelPricing[] = [
 // TOGETHER AI — HOSTED OPEN-WEIGHT MODELS
 {
   id: 'together-flagship',
-  provider: 'Together AI',
+  provider: 'Hosted Open-Weight',
   model: 'Muse Spark Open 816B A42B',
   tier: 'Flagship',
   inputPerMillion: 1.25,
@@ -194,7 +194,7 @@ export const modelPricing: ModelPricing[] = [
 },
 {
   id: 'together-mid',
-  provider: 'Together AI',
+  provider: 'Hosted Open-Weight',
   model: 'Qwen3.8 Flash',
   tier: 'Mid-range',
   inputPerMillion: 0.15,
@@ -205,7 +205,7 @@ export const modelPricing: ModelPricing[] = [
 },
 {
   id: 'together-small',
-  provider: 'Together AI',
+  provider: 'Hosted Open-Weight',
   model: 'Qwen3.5 9B',
   tier: 'Small',
   inputPerMillion: 0.17,

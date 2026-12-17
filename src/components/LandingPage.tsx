@@ -237,12 +237,17 @@ function LandingPage() {
       </main>
 
       <footer className="landing-footer">
-        <a href="/" className="landing-logo">
-          Costora<span>.</span>
-        </a>
-        <p>Smarter AI. Lower Costs. Better Decisions.</p>
-        <span>© 2026 Costora. All rights reserved.</span>
-      </footer>
+  <a href="/" className="landing-logo">
+    <img
+      src="/costora-logo.webp"
+      alt="Costora"
+      className="landing-footer-logo"
+    />
+  </a>
+
+  <p>Smarter AI. Lower Costs. Better Decisions.</p>
+  <span>©️ 2026 Costora. All rights reserved.</span>
+</footer>
     </div>
   )
 }
