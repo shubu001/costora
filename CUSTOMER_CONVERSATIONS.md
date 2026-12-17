@@ -1,152 +1,242 @@
-Costora — Customer Discovery & Validation
+Costora — Customer Conversations & Discovery
 
 1. Purpose
 
-This document outlines the customer discovery approach for Costora, identifies the intended customer segments, documents key problem hypotheses, and defines a validation plan.
+This document records customer discovery responses collected during the development of Costora.
 
-The objective is to understand how developers and businesses manage LLM spending and whether Costora can provide meaningful value through cost analysis, model comparisons, and optimization recommendations.
+The objective was to understand how developers, startups, and AI product builders currently manage LLM API expenses, identify their challenges, and evaluate the potential usefulness of an LLM cost optimization tool.
 
-Research status: Initial discovery framework prepared. Primary customer interviews are pending.
+Three separate questionnaires were shared with respondents from different target audience categories.
 
-2. Target Customer Segments
+The responses are documented as received, with findings and product implications derived from their feedback.
 
-Segment A — Independent Developers
+2. Interview Overview
 
-Profile:
+Interview	Target Audience	Status
+A	Independent Developer	Response Received
+B	Startup / Business	Response Received
+C	AI Product Builder / Agency	Response Received
 
-* Developers building applications using LLM APIs.
-* Students and independent developers experimenting with AI-powered products.
-* Individuals working with multiple AI providers.
+Response collection date: 17 December 2026
 
-Potential challenges:
+Respondents are identified by interview slot rather than personal names.
 
-* Difficulty understanding token-based pricing.
-* Uncertainty about which model offers the best cost-to-quality balance.
-* Limited visibility into projected monthly API expenses.
-* Difficulty identifying opportunities to reduce unnecessary spending.
+⸻
 
-Potential Costora value:
+3. Interview A — Independent Developer
 
-A simple workload analysis tool that estimates monthly spending and compares alternative models.
+Background
 
-Segment B — Startups and Small Development Teams
+The respondent builds small independent projects and primarily uses Google Gemini and OpenAI APIs.
 
-Profile:
+Responses
 
-* Early-stage startups integrating AI into their products.
-* Small engineering teams using multiple LLM providers.
-* Founders managing infrastructure costs.
+Q1. Do you currently use AI APIs?
 
-Potential challenges:
+Yes. The respondent mainly uses Gemini and OpenAI, selecting providers based on rate limits and project requirements.
 
-* Increasing AI API expenses.
-* Difficulty comparing pricing across providers.
-* Lack of structured cost optimization processes.
-* Uncertainty about the financial impact of switching models.
+Q2. How do you track AI API expenses?
 
-Potential Costora value:
+The respondent checks provider billing dashboards every few days, maintains a spending cap, and occasionally estimates token costs manually or through small scripts.
 
-A centralized cost analysis experience with model comparisons and optimization recommendations.
+Q3. Have you experienced unexpectedly high API bills?
 
-Segment C — AI Product Builders and Agencies
+Yes. A retry loop running with almost no delay during debugging caused API usage to increase rapidly.
 
-Profile:
+Q4. What is the biggest challenge when choosing models?
 
-* Freelancers and agencies developing AI-powered solutions.
-* Developers managing AI workloads for multiple projects.
-* Teams evaluating different LLM providers.
+Determining whether a smaller, cheaper model is sufficiently capable for real-world inputs. Benchmarks do not always represent actual workload complexity.
 
-Potential challenges:
+Q5. Have you tried cost optimization?
 
-* Managing different workload patterns.
-* Selecting suitable models for different tasks.
-* Estimating costs before deploying AI features.
-* Balancing response quality and operational expenses.
+Yes. Switching simple tasks such as formatting and basic extraction to smaller models reduced costs. Prompt reduction sometimes caused lower output quality and additional retries.
 
-Potential Costora value:
+Q6. Would a cost optimization tool be useful?
 
-Workload-based cost estimation and structured optimization scenarios.
+Potentially, especially when scaling projects or running background jobs. The respondent indicated that a separate tool may not be worthwhile for small prototypes with very low monthly spending.
 
-3. Core Problem Hypotheses
+Q7. What feature would make the tool valuable?
 
-The following are initial hypotheses to validate through customer research. They are not presented as confirmed customer findings.
+Workload-specific recommendations showing measurable cost savings alongside output-quality trade-offs, rather than generic pricing comparisons.
 
-ID	Problem hypothesis	Validation approach
-H1	Developers may struggle to estimate monthly LLM API expenses.	Ask users how they currently calculate AI spending.
-H2	Comparing model prices across providers may be time-consuming.	Observe how users compare different models.
-H3	Users may prioritize model quality without fully evaluating cost differences.	Discuss model selection decisions.
-H4	Teams may benefit from workload-based optimization recommendations.	Evaluate interest in suggested cost-saving strategies.
-H5	Transparent calculations may improve trust in cost optimization tools.	Ask users what evidence they expect before accepting recommendations.
+Key Insights
 
-4. Customer Discovery Questions
+* Independent developers often rely on manual billing checks.
+* Retry loops can create unexpected expenses.
+* Model selection requires practical quality testing.
+* Tool adoption depends partly on workload scale.
+* Developers value recommendations based on actual prompts.
 
-The following questions will be used in future interviews.
+⸻
 
-1. Which AI tools or LLM providers do you currently use?
-2. Do you use paid AI subscriptions, API services, or both?
-3. How do you currently estimate your monthly AI spending?
-4. Have you experienced difficulty choosing an AI model based on cost and quality?
-5. How do you compare pricing between different AI providers?
-6. Would workload-based cost comparisons be useful in your development process?
-7. Which optimization recommendations would you find most valuable?
-8. What information would make you trust an estimated savings recommendation?
-9. Would you use a public shareable cost report?
-10. What would prevent you from adopting a tool like Costora?
+4. Interview B — Startup / Business
 
-5. Product Validation Plan
+Background
 
-Future customer feedback will be evaluated across these areas:
+The respondent represents an early-stage startup using OpenAI and Claude across customer support automation and internal document summarization.
 
-* Problem relevance: Does the user actually experience LLM cost management challenges?
-* Existing alternatives: How does the user currently solve the problem?
-* Feature usefulness: Which Costora features provide practical value?
-* Trust: Are pricing sources and calculation assumptions sufficiently transparent?
-* Adoption: Would the user integrate Costora into their regular workflow?
+Responses
 
-6. Initial Product Decisions
+Q1. Does the organization use LLM APIs?
 
-Based on the project’s intended problem scope, the following product capabilities have been implemented:
+Yes. The startup uses LLM APIs across customer support automation and internal document summarization.
 
-* Multi-provider model pricing catalogue.
-* Workload-based cost estimation.
-* AI-assisted workload extraction.
-* Manual input and review functionality.
-* Model comparison.
-* Optimization recommendations.
-* Shareable cost reports.
+Q2. How important is controlling AI expenditure?
 
-These are implementation decisions, not claims that customer interviews have validated demand for each feature.
+Very important. The company monitors recurring infrastructure and API expenses because they directly affect its financial runway.
 
-7. Interview Tracking
+Q3. How is API spending currently monitored?
 
-No primary customer interviews have been completed or recorded at the time of this document’s preparation.
+An engineering lead checks provider billing dashboards weekly and records totals in a shared spreadsheet. Basic cloud budget alerts are also configured.
 
-Interview	Participant	Status
-Interview 1	Not yet identified	Pending
-Interview 2	Not yet identified	Pending
-Interview 3	Not yet identified	Pending
+Q4. What difficulties exist when estimating AI costs?
 
-Actual participant details, dates, responses, and feedback will be added only after the conversations take place.
+Predicting usage spikes caused by new customer onboarding and unusually large documents is difficult. Per-token pricing alone does not provide a clear picture of customer-level unit economics.
 
-8. Limitations
+Q5. What matters most when selecting an AI provider?
 
-* Customer demand has not yet been validated through primary interviews.
-* The problem hypotheses may change after receiving real feedback.
-* Estimated savings generated by Costora are projections, not guaranteed real-world savings.
-* Product adoption and willingness to pay have not yet been established.
+Reliability and accuracy come first. Cost and latency become important once a model meets the required quality standards.
+
+Q6. Would a centralized cost optimization tool be useful?
+
+Yes. The respondent particularly values connecting API expenditure to individual product features instead of showing only an overall spending figure.
+
+Q7. What would be required before adopting such a tool?
+
+* Strong data protection and zero-data-retention guarantees.
+* Minimal setup requirements.
+* Clear evidence that recommended model changes will not negatively affect output quality.
+
+Key Insights
+
+* AI API expenditure directly affects startup unit economics.
+* Weekly manual tracking may not adequately predict usage spikes.
+* Feature-level cost attribution could improve spending decisions.
+* Data protection and trust are essential adoption requirements.
+* Cost optimization must preserve reliability and accuracy.
+
+⸻
+
+5. Interview C — AI Product Builder / Agency
+
+Background
+
+The respondent develops custom AI workflows, chatbots, and document pipelines for clients and maintains internal AI tools.
+
+Responses
+
+Q1. Do you build applications using LLM APIs?
+
+Yes. The respondent builds and maintains AI-powered client applications and internal tools.
+
+Q2. Do different projects use different providers?
+
+Yes. Projects use OpenAI, Gemini, and Anthropic depending on client requirements, compliance needs, and cost considerations.
+
+Q3. How do you select cost-effective models?
+
+The usual process starts with a reliable flagship model. Cheaper or faster alternatives are then evaluated using real sample cases to determine whether output quality remains acceptable.
+
+Q4. What challenges arise when balancing cost, speed, and quality?
+
+Clients expect fast and accurate responses but are concerned about increasing monthly token usage. Cheaper models can introduce errors and edge cases that increase support costs.
+
+Q5. Do you use optimization techniques?
+
+Yes. Batching is used for non-urgent workloads, and caching is applied to repeated system prompts when appropriate. Dynamic routing is considered when workload edge cases are predictable.
+
+Q6. Would a cost optimization tool be useful?
+
+Yes, particularly during client scoping and early product launches, when accurate running-cost estimates help avoid underquoting or overcharging.
+
+Q7. What additional functionality would be valuable?
+
+* Per-client and per-project cost breakdowns.
+* Shareable reports.
+* Alerts for increasing traffic or prompt sizes.
+
+Key Insights
+
+* Agencies manage multiple providers and client-specific requirements.
+* Real-world testing is important before switching models.
+* Batching and caching already have practical value.
+* Client-level cost estimation supports better project pricing.
+* Per-project reports and usage alerts could provide additional value.
+
+⸻
+
+6. Cross-Interview Findings
+
+The three responses reveal several recurring problems.
+
+Finding 1: Manual Cost Monitoring
+
+All three respondents described some form of manual or dashboard-based spending monitoring.
+
+Product implication: Costora should make workload cost estimation and comparison easier and more structured.
+
+Finding 2: Model Selection Is a Quality-Cost Trade-off
+
+Respondents do not want cheaper models at the expense of accuracy or reliability.
+
+Product implication: Recommendations should communicate cost differences and quality-related limitations instead of presenting the cheapest model as automatically best.
+
+Finding 3: Real Workloads Matter More Than Generic Benchmarks
+
+Respondents emphasized testing actual prompts and production-like workloads.
+
+Product implication: Workload-specific analysis should remain central to Costora.
+
+Finding 4: Better Cost Visibility Is Valuable
+
+The startup wanted feature-level spending visibility, while the agency wanted client-level and project-level breakdowns.
+
+Product implication: Future versions could explore more detailed workload attribution and reporting.
+
+Finding 5: Trust and Data Protection Matter
+
+The startup explicitly identified data protection and zero-data-retention guarantees as adoption requirements.
+
+Product implication: Costora should clearly communicate how workload information is processed, stored, and shared.
+
+⸻
+
+7. Product Decisions and Opportunities
+
+Based on the feedback, the following opportunities were identified:
+
+Customer Feedback	Potential Product Improvement
+Manual spending monitoring	Easier workload analysis
+Difficulty choosing cheaper models	Alternative model comparisons
+Quality concerns	Clear optimization assumptions and trade-offs
+Unpredictable usage spikes	Workload sensitivity analysis
+Feature-level spending visibility	Detailed workload breakdowns
+Client-level cost tracking	Project-based reports
+Increasing traffic and prompt sizes	Usage alerts
+Data protection concerns	Clear privacy and data handling documentation
+
+These are product opportunities identified through discovery, not features that have already been implemented.
+
+8. Research Limitations
+
+* Three responses were collected from different target audience categories.
+* The research represents a small qualitative sample.
+* Responses reflect individual experiences and should not be treated as statistically representative of the broader market.
+* Willingness to use a product does not necessarily establish willingness to pay.
+* The findings require further validation through additional conversations and real-world product usage.
 
 9. Next Steps
 
-1. Conduct three initial customer discovery conversations.
-2. Record actual participant responses.
-3. Identify repeated problems and unexpected feedback.
-4. Prioritize product improvements based on evidence.
-5. Update this document with validated findings.
+1. Validate the identified problems with additional potential customers.
+2. Explore feature-level and project-level cost attribution.
+3. Investigate workload-specific model quality comparisons.
+4. Evaluate customer expectations around privacy and data retention.
+5. Gather feedback on Costora’s actual usability and recommendations.
 
 10. Conclusion
 
-Costora is being developed to simplify LLM cost estimation and optimization for developers, startups, and AI product teams.
+The three customer discovery responses identified meaningful challenges in LLM cost management across independent development, startup operations, and AI product development.
 
-The initial discovery framework establishes the customer segments, problems, and questions that will guide future validation.
+The strongest recurring opportunity is to help users make better workload-specific cost decisions without compromising output quality or reliability.
 
-Real customer feedback remains an important next step in evaluating the product’s usefulness and refining its direction.
+The findings provide an initial qualitative foundation for future Costora product improvements. They should not be interpreted as proof of broad market demand or validated willingness to pay.
